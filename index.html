@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kunj Panchal | Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome for Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Inter:wght@300;400;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+    <!-- Custom Config & Styles -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        signature: ['Dancing Script', 'cursive'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        dark: '#0B1120',
+                        card: '#1E293B',
+                        accent: {
+                            blue: '#3B82F6',
+                            purple: '#8B5CF6',
+                            pink: '#EC4899',
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 10s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'typewriter': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Premium Background Grid */
+        .bg-grid-pattern {
+            background-size: 50px 50px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B1120;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+
+        /* Gradient Text Utility */
+        .text-gradient {
+            background: linear-gradient(135deg, #3B82F6, #8B5CF6, #EC4899);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Section Reveal Class */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Typewriter Cursor */
+        .cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+            color: #8B5CF6;
+        }
+
+        /* Browser Mockup Shadow */
+        .browser-mockup {
+            box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-dark text-slate-50 antialiased selection:bg-purple-500 selection:text-white overflow-x-hidden relative">
+
+    <!-- Global Grid Background -->
+    <div class="fixed inset-0 z-0 pointer-events-none bg-grid-pattern opacity-60"></div>
+
+    <!-- 📌 SECTION 1: NAVBAR -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300 backdrop-blur-xl bg-dark/70 border-b border-white/5" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0">
+                    <a href="#" class="font-signature text-3xl text-white transform hover:scale-105 transition-transform drop-shadow-lg">Kunj.</a>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#home" class="text-slate-300 hover:text-white hover:text-gradient transition-colors px-3 py-2 text-sm font-medium">Home</a>
+                        <a href="#projects" class="text-slate-300 hover:text-white hover:text-gradient transition-colors px-3 py-2 text-sm font-medium">Projects</a>
+                        <a href="#skills" class="text-slate-300 hover:text-white hover:text-gradient transition-colors px-3 py-2 text-sm font-medium">Skills</a>
+                        <!-- Removed Timeline Link -->
+                        <a href="#certifications" class="text-slate-300 hover:text-white hover:text-gradient transition-colors px-3 py-2 text-sm font-medium">Certifications</a>
+                        <a href="#profiles" class="text-slate-300 hover:text-white hover:text-gradient transition-colors px-3 py-2 text-sm font-medium">Profiles</a>
+                    </div>
+                </div>
+
+                <!-- Social Icons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="https://github.com/KunjPanchal06" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                    <a href="https://linkedin.com/in/kunj-panchal-09a224280" target="_blank" class="text-slate-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="-mr-2 flex md:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-slate-400 hover:text-white focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-card border-t border-white/5 backdrop-blur-xl" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 text-center">
+                <a href="#home" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#projects" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Projects</a>
+                <a href="#skills" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Skills</a>
+                <!-- Removed Timeline Link -->
+                <a href="#certifications" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Certifications</a>
+                <a href="#profiles" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Coding Profiles</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="text-slate-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 📌 SECTION 2: HERO -->
+    <section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden pt-20">
+        
+        <!-- Floating Background Elements -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none">
+            <!-- Blobs -->
+            <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob"></div>
+            <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 2s"></div>
+            <div class="absolute -bottom-32 left-1/2 w-96 h-96 bg-pink-600/20 rounded-full mix-blend-screen filter blur-3xl animate-blob" style="animation-delay: 4s"></div>
+            
+            <!-- Floating Code Icons -->
+            <i class="fab fa-python absolute top-32 left-20 text-4xl text-slate-700/50 animate-float" style="animation-duration: 7s;"></i>
+            <i class="fab fa-react absolute bottom-40 right-20 text-5xl text-slate-700/50 animate-float" style="animation-duration: 9s; animation-delay: 1s;"></i>
+            <i class="fas fa-database absolute top-40 right-1/3 text-3xl text-slate-700/50 animate-float" style="animation-duration: 8s; animation-delay: 2s;"></i>
+            <i class="fab fa-js absolute bottom-32 left-1/4 text-4xl text-slate-700/50 animate-float" style="animation-duration: 6s; animation-delay: 0.5s;"></i>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col-reverse md:flex-row items-center w-full relative z-10">
+            
+            <!-- Left Column: Content -->
+            <div class="w-full md:w-1/2 text-center md:text-left mt-10 md:mt-0">
+                <div class="inline-block px-3 py-1 mb-4 text-xs font-semibold tracking-wider text-purple-300 uppercase bg-purple-500/10 rounded-full border border-purple-500/20 backdrop-blur-sm">
+                    👋 Welcome to my portfolio
+                </div>
+                
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight whitespace-nowrap drop-shadow-2xl">
+                    Kunj Panchal
+                </h1>
+                
+                <!-- Dynamic Typing Text -->
+                <div class="h-16 md:h-12 mb-6 flex justify-center md:justify-start">
+                    <p class="text-slate-300 text-lg md:text-xl font-mono cursor" id="typewriter"></p>
+                </div>
+                
+                <p class="text-slate-400 text-lg mb-8 max-w-lg mx-auto md:mx-0 leading-relaxed">
+                    A passionate developer crafting scalable web applications and exploring the frontiers of Artificial Intelligence.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <!-- Updated Download CV Link with stronger attributes -->
+                    <a href="Resume.pdf" target="_blank" download="Kunj_Panchal_Resume.pdf" class="group relative px-8 py-3 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 text-white font-semibold shadow-lg shadow-purple-500/30 overflow-hidden text-center cursor-pointer">
+                        <span class="absolute w-0 h-0 transition-all duration-500 ease-out bg-white rounded-full group-hover:w-56 group-hover:h-56 opacity-10"></span>
+                        <span class="relative">Download CV</span>
+                    </a>
+                    <a href="#contact" class="px-8 py-3 rounded-full border border-slate-600 text-white font-semibold hover:bg-white/5 hover:border-white transition-all duration-300 backdrop-blur-sm text-center">
+                        Get in Touch
+                    </a>
+                </div>
+
+                <div class="mt-10 flex justify-center md:justify-start gap-6">
+                    <a href="https://github.com/KunjPanchal06" target="_blank" class="text-slate-400 hover:text-white transition-colors transform hover:scale-110"><i class="fab fa-github text-2xl"></i></a>
+                    <a href="https://linkedin.com/in/kunj-panchal" target="_blank" class="text-slate-400 hover:text-blue-400 transition-colors transform hover:scale-110"><i class="fab fa-linkedin text-2xl"></i></a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kunjpanchal2006@gmail.com" target="_blank" class="text-slate-400 hover:text-white transition-colors transform hover:scale-110"><i class="fas fa-envelope text-2xl"></i></a>
+                </div>
+            </div>
+
+            <!-- Right Column: Image -->
+            <div class="w-full md:w-1/2 flex justify-center z-10 relative mt-8 md:mt-0">
+                <div class="relative w-72 h-72 md:w-[450px] md:h-[450px] group">
+                    <!-- Rotating Borders -->
+                    <div class="absolute inset-0 rounded-full border border-blue-500/20 w-full h-full animate-[spin_10s_linear_infinite]"></div>
+                    <div class="absolute inset-4 rounded-full border border-purple-500/20 w-[90%] h-[90%] animate-[spin_15s_linear_infinite_reverse]"></div>
+                    
+                    <!-- Glow behind image -->
+                    <div class="absolute inset-10 bg-gradient-to-tr from-blue-600 to-purple-600 rounded-full blur-3xl opacity-30 group-hover:opacity-50 transition-opacity duration-500"></div>
+                    
+                    <!-- Image container -->
+                    <div class="relative w-64 h-64 md:w-96 md:h-96 mx-auto mt-4 md:mt-6 rounded-full overflow-hidden border-2 border-white/10 shadow-2xl z-10">
+                        <img src="3.jpg" onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=Kunj+Panchal&background=0F172A&color=fff&size=512&font-size=0.3';" alt="Kunj Panchal" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <a href="#projects" class="text-slate-500 hover:text-white transition-colors">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- Curve Separator -->
+    <div class="relative w-full overflow-hidden leading-none z-20 -mt-1">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-16 sm:h-24 fill-dark">
+            <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"></path>
+        </svg>
+    </div>
+
+    <!-- 📌 SECTION 3: PROJECTS (Detailed Split-Row Layout) -->
+    <section id="projects" class="py-24 bg-dark relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-24">
+                Featured <span class="text-gradient">Projects</span>
+            </h2>
+
+            <div class="space-y-32">
+                
+                <!-- Project 1: Meetingly -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 reveal">
+                    <!-- Image Side -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="relative group rounded-xl bg-card border border-white/5 p-2 browser-mockup transform hover:-rotate-1 transition-transform duration-500">
+                            <!-- Browser Header -->
+                            <div class="h-8 bg-slate-800 rounded-t-lg flex items-center px-4 gap-2 mb-1">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <!-- Image -->
+                            <div class="relative overflow-hidden rounded-b-lg h-64 sm:h-80">
+                                <!-- Updated: Meeting/Office Image -->
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=1000&auto=format&fit=crop" alt="Meetingly Interface" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-blue-500/10 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content Side -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                            Meetingly <span class="text-xs py-1 px-3 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30">AI Powered</span>
+                        </h3>
+                        <p class="text-slate-400 text-lg mb-6 leading-relaxed">
+                            An intelligent web application designed to automate meeting analysis. It converts uploaded audio or transcripts into concise summaries and actionable tasks, streamlining team productivity.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">Key Features</h4>
+                            <ul class="space-y-2 text-slate-400">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Automatic AI speech-to-text conversion (Whisper)</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Action item detection & Meeting summaries (BART)</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Dashboard analytics & Secure history tracking</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-blue-300 border border-blue-500/20">Django</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-purple-300 border border-purple-500/20">Whisper AI</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-pink-300 border border-pink-500/20">BART</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-slate-300 border border-slate-500/20">Chart.js</span>
+                        </div>
+                        
+                        <a href="https://github.com/KunjPanchal06/AI-Meeting-Summarizer" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-dark font-bold rounded-lg hover:bg-slate-200 transition-colors">
+                            <i class="fab fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 2: CalmiVerse -->
+                <div class="flex flex-col lg:flex-row-reverse items-center gap-12 reveal">
+                    <!-- Image Side -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="relative group rounded-xl bg-card border border-white/5 p-2 browser-mockup transform hover:rotate-1 transition-transform duration-500">
+                             <div class="h-8 bg-slate-800 rounded-t-lg flex items-center px-4 gap-2 mb-1">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="relative overflow-hidden rounded-b-lg h-64 sm:h-80">
+                                <!-- Updated: Positive Mental Health/Meditation Image - Corrected Link -->
+                                <img src="https://images.unsplash.com/photo-1493836512294-502baa1986e2?q=80&w=1000&auto=format&fit=crop" alt="CalmiVerse Interface" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-purple-500/10 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content Side -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                            CalmiVerse <span class="text-xs py-1 px-3 rounded-full bg-purple-500/20 text-purple-400 border border-purple-500/30">Mental Health</span>
+                        </h3>
+                        <p class="text-slate-400 text-lg mb-6 leading-relaxed">
+                            A comprehensive digital mental health support system for students. It combines AI assistance with professional counseling features to provide real-time support.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">Key Features</h4>
+                            <ul class="space-y-2 text-slate-400">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> AI-guided first aid chatbot & Peer forums</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Emotion detection via Computer Vision (OpenCV)</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Anonymous counselor booking & Multilingual resources</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-teal-300 border border-teal-500/20">FastAPI</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-orange-300 border border-orange-500/20">Firebase</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-yellow-300 border border-yellow-500/20">Gemini API</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-blue-300 border border-blue-500/20">OpenCV</span>
+                        </div>
+                        
+                        <a href="https://github.com/KunjPanchal06/CalmiVerse" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-dark font-bold rounded-lg hover:bg-slate-200 transition-colors">
+                            <i class="fab fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Project 3: Inventory Management -->
+                <div class="flex flex-col lg:flex-row items-center gap-12 reveal">
+                    <!-- Image Side -->
+                    <div class="w-full lg:w-1/2">
+                        <div class="relative group rounded-xl bg-card border border-white/5 p-2 browser-mockup transform hover:-rotate-1 transition-transform duration-500">
+                             <div class="h-8 bg-slate-800 rounded-t-lg flex items-center px-4 gap-2 mb-1">
+                                <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            </div>
+                            <div class="relative overflow-hidden rounded-b-lg h-64 sm:h-80">
+                                <!-- Updated: Inventory/Warehouse Image -->
+                                <img src="https://images.unsplash.com/photo-1587293852726-70cdb56c2866?q=80&w=1000&auto=format&fit=crop" alt="Inventory Dashboard" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                                <div class="absolute inset-0 bg-green-500/10 group-hover:bg-transparent transition-colors"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Content Side -->
+                    <div class="w-full lg:w-1/2">
+                        <h3 class="text-3xl font-bold text-white mb-4 flex items-center gap-3">
+                            Inventory System <span class="text-xs py-1 px-3 rounded-full bg-green-500/20 text-green-400 border border-green-500/30">Business</span>
+                        </h3>
+                        <p class="text-slate-400 text-lg mb-6 leading-relaxed">
+                            A robust web-based solution for businesses to efficiently track and manage stock. It streamlines the entire inventory lifecycle from supplier to sale.
+                        </p>
+                        
+                        <div class="mb-6">
+                            <h4 class="text-sm font-semibold text-slate-300 uppercase tracking-wider mb-3">Key Features</h4>
+                            <ul class="space-y-2 text-slate-400">
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Real-time inventory tracking & Stock level alerts</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Full CRUD operations for products & suppliers</li>
+                                <li class="flex items-start gap-2"><i class="fas fa-check text-green-400 mt-1"></i> Secure User Authentication & Sales Reporting</li>
+                            </ul>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2 mb-8">
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-white border border-white/20">Flask</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-blue-300 border border-blue-500/20">Python</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-orange-300 border border-orange-500/20">MySQL</span>
+                            <span class="px-3 py-1 bg-slate-800 rounded-full text-xs font-mono text-slate-300 border border-slate-500/20">SQLAlchemy</span>
+                        </div>
+                        
+                        <a href="https://github.com/KunjPanchal06/Inventory-Management-System" target="_blank" class="inline-flex items-center gap-2 px-6 py-3 bg-white text-dark font-bold rounded-lg hover:bg-slate-200 transition-colors">
+                            <i class="fab fa-github"></i> View Code
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Curve Separator Inverted -->
+    <div class="relative w-full overflow-hidden leading-none z-20">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-16 sm:h-24 fill-dark/50">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="fill-dark"></path>
+        </svg>
+    </div>
+
+    <!-- 📌 SECTION 4: SKILLS -->
+    <section id="skills" class="py-24 bg-dark/50 relative z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                Technical <span class="text-gradient">Skills</span>
+            </h2>
+
+            <div class="space-y-12">
+                <!-- Languages -->
+                <div class="reveal">
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-1 bg-blue-500 rounded-full"></span> Languages
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-python text-blue-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">Python</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-orange-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-java text-orange-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">Java</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-blue-400/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-database text-blue-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">SQL</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-yellow-400/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-js text-yellow-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">JavaScript</span>
+                        </div>
+                         <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-orange-600/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-html5 text-orange-600 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">HTML/CSS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Technologies -->
+                <div class="reveal">
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-1 bg-purple-500 rounded-full"></span> Web Technologies
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-green-600/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-code text-green-600 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">Django</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-white/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-flask text-white text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">Flask</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-blue-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-database text-blue-500 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">MySQL</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-purple-400/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-bootstrap text-purple-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">Bootstrap</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Core Concepts & Tools -->
+                <div class="reveal">
+                    <h3 class="text-xl font-semibold text-slate-300 mb-6 flex items-center gap-3">
+                        <span class="w-8 h-1 bg-pink-500 rounded-full"></span> Concepts & Tools
+                    </h3>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-pink-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-project-diagram text-pink-500 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">DSA</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-pink-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-cubes text-pink-500 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">OOPS</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-pink-500/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-server text-pink-500 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">DBMS</span>
+                        </div>
+                         <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-blue-400/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fas fa-code text-blue-400 text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">VS Code</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-6 py-4 bg-card/60 backdrop-blur-md border border-white/5 rounded-2xl hover:border-white/50 hover:bg-slate-800 transition-all duration-300 hover:-translate-y-1 shadow-md group">
+                            <i class="fab fa-github text-white text-2xl group-hover:scale-110 transition-transform"></i> 
+                            <span class="text-slate-200 font-medium">GitHub</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curve Separator -->
+    <div class="relative w-full overflow-hidden leading-none z-20">
+        <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none" class="relative block w-full h-16 sm:h-24 fill-dark">
+            <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" class="fill-dark"></path>
+        </svg>
+    </div>
+
+    <!-- 📌 SECTION 5: CERTIFICATIONS -->
+    <section id="certifications" class="py-24 bg-dark relative z-10">
+        <div class="absolute inset-0 bg-blue-900/5 mix-blend-overlay pointer-events-none"></div>
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                <span class="text-gradient">Certifications</span>
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Cert 1 -->
+                <div class="relative bg-card/60 backdrop-blur-md p-8 rounded-2xl border border-white/5 flex flex-col items-center text-center hover:border-blue-500/50 transition-all duration-300 reveal group shadow-lg hover:shadow-blue-500/10">
+                    <div class="absolute top-4 right-4 text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-check-circle"></i></div>
+                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center p-3 shadow-lg mb-6 group-hover:scale-110 transition-transform duration-500 rotate-3 group-hover:rotate-6">
+                        <i class="fab fa-aws text-4xl text-orange-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">AWS Academy</h3>
+                    <p class="text-blue-400 text-xs font-semibold uppercase tracking-wider mb-3">Cloud Foundations</p>
+                    <p class="text-slate-400 text-sm mb-6">Foundational training on AWS cloud concepts, security, and architecture (2025).</p>
+                    <a href="https://www.credly.com/badges/3a2d8d2c-e00c-4fd3-8765-0765e25fdd75/public_url" target="_blank" class="mt-auto text-sm px-6 py-2 rounded-full border border-slate-600 hover:bg-white hover:text-dark transition-all duration-300">View Certificate</a>
+                </div>
+
+                <!-- Cert 2 -->
+                <div class="relative bg-card/60 backdrop-blur-md p-8 rounded-2xl border border-white/5 flex flex-col items-center text-center hover:border-purple-500/50 transition-all duration-300 reveal group shadow-lg hover:shadow-purple-500/10">
+                    <div class="absolute top-4 right-4 text-purple-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-check-circle"></i></div>
+                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center p-3 shadow-lg mb-6 group-hover:scale-110 transition-transform duration-500 -rotate-3 group-hover:-rotate-6">
+                        <i class="fas fa-laptop-code text-4xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Smart Interviews</h3>
+                    <p class="text-purple-400 text-xs font-semibold uppercase tracking-wider mb-3">Data Structures</p>
+                    <p class="text-slate-400 text-sm mb-6">Intensive 6-week training focused on advanced Data Structures and Algorithms (2025).</p>
+                    <a href="https://smartinterviews.in/certificate/7def6521" target="_blank" class="mt-auto text-sm px-6 py-2 rounded-full border border-slate-600 hover:bg-white hover:text-dark transition-all duration-300">View Certificate</a>
+                </div>
+
+                 <!-- Cert 3 -->
+                <div class="relative bg-card/60 backdrop-blur-md p-8 rounded-2xl border border-white/5 flex flex-col items-center text-center hover:border-green-500/50 transition-all duration-300 reveal group shadow-lg hover:shadow-green-500/10 md:col-span-2 lg:col-span-1">
+                    <div class="absolute top-4 right-4 text-green-500 opacity-0 group-hover:opacity-100 transition-opacity"><i class="fas fa-check-circle"></i></div>
+                    <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center p-3 shadow-lg mb-6 group-hover:scale-110 transition-transform duration-500 rotate-3 group-hover:rotate-6">
+                        <i class="fas fa-network-wired text-4xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">NPTEL (IIT Kharagpur)</h3>
+                    <p class="text-green-400 text-xs font-semibold uppercase tracking-wider mb-3">Computer Networks & IP</p>
+                    <p class="text-slate-400 text-sm mb-6">Elite Certification (Score: 63%) in core networking protocols and architecture.</p>
+                    <a href="https://archive.nptel.ac.in/noc/Ecertificate/?q=NPTEL25CS15S1159701632" target="_blank" class="mt-auto text-sm px-6 py-2 rounded-full border border-slate-600 hover:bg-white hover:text-dark transition-all duration-300">View Certificate</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📌 SECTION 6: CODING PROFILES -->
+    <section id="profiles" class="py-24 bg-dark/50 relative z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl md:text-5xl font-bold text-center mb-16">
+                Coding <span class="text-gradient">Profiles</span>
+            </h2>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- LeetCode -->
+                <a href="https://leetcode.com/u/Kunj_Panchal54/" target="_blank" class="aspect-square bg-card/80 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-yellow-500 hover:shadow-[0_0_30px_rgba(234,179,8,0.2)] transition-all duration-300 group reveal relative overflow-hidden">
+                    <div class="absolute inset-0 bg-yellow-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <img src="https://assets.leetcode.com/static_assets/public/icons/favicon-192x192.png" alt="LeetCode" class="w-16 h-16 mb-4 object-contain opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300">
+                    <span class="font-bold text-lg text-slate-300 group-hover:text-white relative z-10">LeetCode</span>
+                    <span class="text-xs font-mono text-yellow-500 mt-2 bg-yellow-500/10 px-2 py-1 rounded relative z-10">Rating: 1744</span>
+                </a>
+
+                <!-- CodeChef -->
+                <a href="https://www.codechef.com/users/ideal_clam_64" target="_blank" class="aspect-square bg-card/80 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-amber-900 hover:shadow-[0_0_30px_rgba(146,64,14,0.2)] transition-all duration-300 group reveal relative overflow-hidden">
+                    <div class="absolute inset-0 bg-amber-900/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-white rounded-xl p-2 mb-4 flex items-center justify-center group-hover:scale-110 transition-all duration-300 opacity-90 group-hover:opacity-100">
+                        <img src="https://cdn.codechef.com/images/cc-logo.svg" alt="CodeChef" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-bold text-lg text-slate-300 group-hover:text-white relative z-10">CodeChef</span>
+                    <span class="text-xs font-mono text-amber-500 mt-2 bg-amber-500/10 px-2 py-1 rounded relative z-10">Rating: 1325</span>
+                </a>
+
+                <!-- Codeforces -->
+                <a href="https://codeforces.com/profile/Kunj54" target="_blank" class="aspect-square bg-card/80 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-blue-500 hover:shadow-[0_0_30px_rgba(59,130,246,0.2)] transition-all duration-300 group reveal relative overflow-hidden">
+                    <div class="absolute inset-0 bg-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <div class="w-16 h-16 bg-white rounded-xl p-2 mb-4 flex items-center justify-center group-hover:scale-110 transition-all duration-300 opacity-90 group-hover:opacity-100">
+                        <img src="https://cdn.iconscout.com/icon/free/png-256/free-codeforces-3628695-3029920.png" alt="Codeforces" class="w-full h-full object-contain">
+                    </div>
+                    <span class="font-bold text-lg text-slate-300 group-hover:text-white relative z-10">Codeforces</span>
+                    <span class="text-xs font-mono text-blue-500 mt-2 bg-blue-500/10 px-2 py-1 rounded relative z-10">Rating: 898</span>
+                </a>
+
+                <!-- GitHub -->
+                <a href="https://github.com/KunjPanchal06" target="_blank" class="aspect-square bg-card/80 rounded-2xl flex flex-col items-center justify-center border border-white/5 hover:border-white hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 group reveal relative overflow-hidden">
+                     <div class="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                    <i class="fab fa-github text-6xl text-slate-400 group-hover:text-white mb-4 transition-colors group-hover:scale-110 relative z-10"></i>
+                    <span class="font-bold text-lg text-slate-300 group-hover:text-white relative z-10">GitHub</span>
+                    <span class="text-xs font-mono text-slate-400 mt-2 bg-slate-700/50 px-2 py-1 rounded relative z-10">Check Repos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📌 SECTION 7: CONTACT -->
+    <footer id="contact" class="py-24 bg-dark relative z-10 overflow-hidden">
+        
+        <!-- Bottom Glow -->
+        <div class="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-full h-64 bg-gradient-to-t from-purple-900/20 to-transparent pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+            <!-- Simple Footer Content -->
+            <h2 class="text-4xl font-bold text-white mb-8">Let's Connect</h2>
+            <p class="text-slate-400 mb-10 max-w-lg mx-auto text-lg">I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+            
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kunjpanchal2006@gmail.com" target="_blank" class="inline-block text-2xl md:text-4xl font-bold text-gradient hover:opacity-80 transition-opacity mb-12">
+                kunjpanchal2006@gmail.com
+            </a>
+
+            <div class="flex justify-center gap-8 mb-12">
+                <a href="https://github.com/KunjPanchal06" target="_blank" class="w-14 h-14 rounded-full bg-card/80 flex items-center justify-center border border-white/10 text-slate-400 hover:text-white hover:border-white hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                    <i class="fab fa-github text-2xl"></i>
+                </a>
+                <a href="https://linkedin.com/in/kunj-panchal" target="_blank" class="w-14 h-14 rounded-full bg-card/80 flex items-center justify-center border border-white/10 text-slate-400 hover:text-blue-400 hover:border-blue-400 hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                    <i class="fab fa-linkedin-in text-2xl"></i>
+                </a>
+                <a href="https://mail.google.com/mail/?view=cm&fs=1&to=kunjpanchal2006@gmail.com" target="_blank" class="w-14 h-14 rounded-full bg-card/80 flex items-center justify-center border border-white/10 text-slate-400 hover:text-white hover:border-white hover:-translate-y-1 hover:shadow-lg transition-all duration-300">
+                    <i class="fas fa-envelope text-2xl"></i>
+                </a>
+            </div>
+
+            <p class="text-slate-600 text-sm">
+                Designed & Built by Kunj Panchal © 2025
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript for Animations, Mobile Menu & Typewriter -->
+    <script>
+        // --- Typewriter Effect ---
+        const textToType = "Aspiring Software Developer & AI Enthusiast";
+        const typeWriterElement = document.getElementById('typewriter');
+        let typeIndex = 0;
+
+        function typeWriter() {
+            if (typeIndex < textToType.length) {
+                typeWriterElement.innerHTML += textToType.charAt(typeIndex);
+                typeIndex++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+        
+        // Start typing when page loads
+        window.addEventListener('load', () => {
+            setTimeout(typeWriter, 1000); // Small delay before starting
+        });
+
+        // --- Standard UI JS ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('shadow-lg', 'bg-dark/95');
+                navbar.classList.remove('bg-dark/80');
+            } else {
+                navbar.classList.remove('shadow-lg', 'bg-dark/95');
+                navbar.classList.add('bg-dark/80');
+            }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
